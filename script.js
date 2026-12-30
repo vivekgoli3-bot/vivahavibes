@@ -1,463 +1,192 @@
-const menu=document.querySelector('.menu'),links=document.querySelector('.links');
-if(menu)menu.addEventListener('click',()=>links.classList.toggle('open'));
-document.querySelectorAll('.links a').forEach(a=>a.addEventListener('click',()=>links.classList.remove('open')));
+'use strict';
 
-/* Homepage collection galleries + graphical lightbox */
-const galleryData={
-  weddings:{title:"Weddings",kicker:"THE WEDDING COLLECTION",images:[
-    ["assets/wedding-01.jpg","The celebration"],
-    ["assets/wedding-02.jpg","The moments"],
-    ["assets/wedding-03.jpg","The story"]
-  ]},
-  preweddings:{title:"Pre-Weddings",kicker:"PRE-WEDDING COLLECTION",images:[
-    ["assets/prewedding-01.jpeg","Pre-wedding portrait"],
-    ["assets/prewedding-02.jpeg","Pre-wedding portrait"],
-    ["assets/prewedding-03.jpeg","Pre-wedding celebration"],
-    ["assets/prewedding-04.jpeg","Pre-wedding portrait"],
-    ["assets/prewedding-05.jpeg","Pre-wedding portrait"]
-  ]},
-  babyshoots:{title:"Baby Shoots",kicker:"BABY PHOTOGRAPHY",images:[
-    ["https://images.pexels.com/photos/18746670/pexels-photo-18746670.jpeg?auto=compress&cs=tinysrgb&w=1800","Baby girl portrait with soft natural light"],
-    ["https://images.pexels.com/photos/18746671/pexels-photo-18746671.jpeg?auto=compress&cs=tinysrgb&w=1800","Smiling baby portrait with a bow"],
-    ["https://images.pexels.com/photos/18287869/pexels-photo-18287869.jpeg?auto=compress&cs=tinysrgb&w=1800","Baby portrait with a curious expression"],
-    ["https://images.pexels.com/photos/30484169/pexels-photo-30484169.jpeg?auto=compress&cs=tinysrgb&w=1800","Baby boy side profile in warm light"],
-    ["https://images.pexels.com/photos/19794727/pexels-photo-19794727.jpeg?auto=compress&cs=tinysrgb&w=1800","Baby portrait with family softly in the background"]
-  ]}
-};
+const header = document.querySelector('.nav');
+const menu = header.querySelector('.menu');
+const links = header.querySelector('.links');
 
-let activeGallery=[];
-let activeIndex=0;
-
-const galleryModal=document.getElementById("galleryModal");
-const galleryGrid=document.getElementById("galleryGrid");
-const galleryTitle=document.getElementById("galleryTitle");
-const galleryKicker=document.getElementById("galleryKicker");
-const galleryCount=document.getElementById("galleryCount");
-
-function ensureLightbox(){
-  if(document.getElementById("photoLightbox")) return;
-  document.body.insertAdjacentHTML("beforeend",`
-    <div class="photo-lightbox" id="photoLightbox" aria-hidden="true">
-      <button class="lightbox-close" type="button" aria-label="Close">×</button>
-      <button class="lightbox-prev" type="button" aria-label="Previous">‹</button>
-      <div class="lightbox-image-wrap">
-        <img class="lightbox-image" alt="">
-      </div>
-      <button class="lightbox-next" type="button" aria-label="Next">›</button>
-      <div class="lightbox-caption"><span class="lightbox-text"></span><b class="lightbox-number"></b></div>
-    </div>`);
-  const lb=document.getElementById("photoLightbox");
-  lb.querySelector(".lightbox-close").addEventListener("click",closeLightbox);
-  lb.querySelector(".lightbox-prev").addEventListener("click",()=>stepLightbox(-1));
-  lb.querySelector(".lightbox-next").addEventListener("click",()=>stepLightbox(1));
-  lb.addEventListener("click",e=>{if(e.target===lb)closeLightbox()});
+function setMenu(open) {
+  links.classList.toggle('open', open);
+  menu.setAttribute('aria-expanded', String(open));
+  menu.setAttribute('aria-label', open ? 'Close navigation menu' : 'Open navigation menu');
 }
-function renderLightbox(){
-  ensureLightbox();
-  const lb=document.getElementById("photoLightbox");
-  const [src,caption]=activeGallery[activeIndex];
-  lb.querySelector(".lightbox-image").src=src;
-  lb.querySelector(".lightbox-image").alt=caption;
-  lb.querySelector(".lightbox-text").textContent=caption;
-  lb.querySelector(".lightbox-number").textContent=`${String(activeIndex+1).padStart(2,"0")} / ${String(activeGallery.length).padStart(2,"0")}`;
-}
-function openLightbox(images,index){
-  if(!images.length)return;
-  activeGallery=images;
-  activeIndex=index;
-  renderLightbox();
-  const lb=document.getElementById("photoLightbox");
-  lb.classList.add("open");lb.setAttribute("aria-hidden","false");
-}
-function closeLightbox(){
-  const lb=document.getElementById("photoLightbox");
-  if(!lb)return;
-  lb.classList.remove("open");lb.setAttribute("aria-hidden","true");
-}
-function stepLightbox(dir){
-  if(!activeGallery.length)return;
-  activeIndex=(activeIndex+dir+activeGallery.length)%activeGallery.length;
-  renderLightbox();
-}
-function openGallery(key){
-  const d=galleryData[key]; if(!galleryModal||!d)return;
-  galleryTitle.textContent=d.title;
-  galleryKicker.textContent=d.kicker;
-  galleryCount.textContent=`${String(d.images.length).padStart(2,"0")} IMAGES`;
-  galleryGrid.innerHTML=d.images.map((x,i)=>`
-    <div class="gallery-item" data-lightbox-index="${i}">
-      <img src="${x[0]}" alt="${x[1]}" loading="lazy">
-    </div>`).join("");
-  galleryModal.classList.add("open");
-  galleryModal.setAttribute("aria-hidden","false");
-  document.body.classList.add("modal-open");
-}
-function closeGallery(){
-  if(!galleryModal)return;
-  galleryModal.classList.remove("open");
-  galleryModal.setAttribute("aria-hidden","true");
-  document.body.classList.remove("modal-open");
-}
-document.querySelectorAll(".collection-card[data-gallery]").forEach(c=>{
-  c.addEventListener("click",()=>openGallery(c.dataset.gallery));
+menu.addEventListener('click', () => setMenu(!links.classList.contains('open')));
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) setMenu(false);
 });
-document.querySelectorAll("[data-close-gallery]").forEach(e=>e.addEventListener("click",closeGallery));
-if(galleryGrid){
-  galleryGrid.addEventListener("click",e=>{
-    const item=e.target.closest(".gallery-item");
-    if(!item)return;
-    const key=galleryTitle.textContent.toLowerCase().replace("pre-weddings","preweddings").replace(" ","");
-    const data=galleryData[key]||galleryData.weddings;
-    openLightbox(data.images,Number(item.dataset.lightboxIndex));
-  });
-}
-document.addEventListener("keydown",e=>{
-  if(e.key==="Escape"){
-    const lb=document.getElementById("photoLightbox");
-    if(lb&&lb.classList.contains("open"))closeLightbox();
-    else closeGallery();
-  }
-  if(e.key==="ArrowLeft")stepLightbox(-1);
-  if(e.key==="ArrowRight")stepLightbox(1);
+document.addEventListener('focusin', event => {
+  if (!header.contains(event.target)) setMenu(false);
 });
-
-
-
-
-/* Vivaha Vibes — final automatic hero slideshow */
-(function(){
-  const hero=document.getElementById("homeHero");
-  if(!hero)return;
-  const slides=[...hero.querySelectorAll(".hero-slide")];
-  if(slides.length<2)return;
-  const hold=3600;
-  let index=0;
-  slides.forEach((slide,i)=>{
-    const img=slide.querySelector("img");
-    if(i>0 && img){ const pre=new Image(); pre.src=img.src; }
-  });
-  function next(){
-    slides[index].classList.remove("active");
-    index=(index+1)%slides.length;
-    slides[index].classList.add("active");
-    window.setTimeout(next,hold);
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && links.classList.contains('open')) {
+    setMenu(false);
+    menu.focus();
   }
-  window.setTimeout(next,hold);
-})();
+});
+window.matchMedia('(min-width: 1001px)').addEventListener('change', () => setMenu(false));
+window.addEventListener('pageshow', () => setMenu(false));
+function updateHeader() {
+  header.classList.toggle('solid', window.scrollY > 32);
+}
+updateHeader();
+window.addEventListener('scroll', updateHeader, {passive: true});
 
-
-
-/* V34 — Stories cinematic popup player */
-document.addEventListener("DOMContentLoaded", function () {
-  const modal = document.getElementById("storyVideoModal");
-  const frame = document.getElementById("storyVideoFrame");
-  const frameWrap = document.getElementById("storyVideoFrameWrap");
-  const localNote = document.getElementById("storyVideoLocalNote");
-  const loading = document.getElementById("storyVideoLoading");
-  const external = document.getElementById("storyVideoExternal");
-
-  if (!modal || !frame || !frameWrap) return;
-
-  let activeVideo = "";
-
-  function closeFilm() {
-    modal.classList.remove("is-open");
-    modal.setAttribute("aria-hidden", "true");
-    frame.src = "";
-    document.body.classList.remove("video-modal-open");
-    activeVideo = "";
-    if (localNote) localNote.style.display = "none";
-    if (loading) loading.style.display = "flex";
-  }
-
-  function openFilm(id) {
-    if (!id) return;
-    activeVideo = id;
-    modal.classList.add("is-open");
-    modal.setAttribute("aria-hidden", "false");
-    document.body.classList.add("video-modal-open");
-
-    const youtubeUrl = "https://www.youtube.com/watch?v=" + encodeURIComponent(id);
-    if (external) external.href = youtubeUrl;
-
-    /*
-      YouTube Error 153 occurs when an iframe request has no valid HTTP
-      Referer/origin. A local file opened as file:// has no normal web origin.
-      On localhost/deployed HTTP, use the embedded player. For file:// preview,
-      show a clean fallback instead of the raw YouTube error screen.
-    */
-    if (window.location.protocol === "file:") {
-      frame.src = "";
-      if (loading) loading.style.display = "none";
-      if (localNote) localNote.style.display = "flex";
-      return;
-    }
-
-    const origin = window.location.origin;
-    frame.src =
-      "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) +
-      "?autoplay=1&rel=0&modestbranding=1&playsinline=1&enablejsapi=1&origin=" +
-      encodeURIComponent(origin);
-
-    if (loading) loading.style.display = "flex";
-    frame.onload = function () {
-      if (loading) loading.style.display = "none";
-    };
-  }
-
-  document.querySelectorAll(".film-popup-trigger[data-video]").forEach(function (button) {
-    button.addEventListener("click", function () {
-      openFilm(button.getAttribute("data-video"));
-    });
-  });
-
-  modal.querySelectorAll("[data-close-video]").forEach(function (el) {
-    el.addEventListener("click", closeFilm);
-  });
-
-  document.addEventListener("keydown", function (event) {
-    if (event.key === "Escape" && modal.classList.contains("is-open")) {
-      closeFilm();
+// Share arrow keys across both galleries. Leave browser shortcuts and form keys alone.
+function arrowKeys(active, step) {
+  document.addEventListener('keydown', event => {
+    if (event.defaultPrevented || event.metaKey || event.altKey || event.ctrlKey ||
+        event.shiftKey || links.classList.contains('open') || !active()) return;
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      step(event.key === 'ArrowLeft' ? -1 : 1);
     }
   });
-});
+}
 
+// A single horizontal gesture advances one photo. Vertical pans and zoom stay native.
+function swipePhotos(surface, step) {
+  let start;
+  let ignoreClickUntil = 0;
+  surface.addEventListener('touchstart', event => {
+    ignoreClickUntil = 0;
+    start = event.touches.length === 1 ? event.touches[0] : null;
+  }, {passive:true});
+  surface.addEventListener('touchcancel', () => { start = null; });
+  surface.addEventListener('touchend', event => {
+    if (!start) return;
+    const end = event.changedTouches[0];
+    const dx = end.clientX - start.clientX;
+    const dy = end.clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      ignoreClickUntil = performance.now() + 400;
+      step(dx < 0 ? 1 : -1);
+    }
+  }, {passive:true});
+  surface.addEventListener('click', event => {
+    if (performance.now() < ignoreClickUntil && event.detail) {
+      event.preventDefault();
+      event.stopPropagation();
+    }
+    ignoreClickUntil = 0;
+  }, true);
+}
 
-/* V130 — visual scroll progress only */
-document.addEventListener("DOMContentLoaded",function(){
-  const bar=document.createElement("div");
-  bar.className="vv-scroll-progress";
-  document.body.appendChild(bar);
-
-  let ticking=false;
-  function updateProgress(){
-    ticking=false;
-    const root=document.documentElement;
-    const max=root.scrollHeight-root.clientHeight;
-    const pct=max>0 ? Math.min(100,Math.max(0,(root.scrollTop/max)*100)) : 0;
-    bar.style.setProperty("--vv-scroll-progress",pct+"%");
+const cover = document.querySelector('.cover');
+const film = document.querySelector('.movie');
+if (cover) {
+  const scenes = [...cover.querySelectorAll('.cover-scenes img')];
+  const prints = [...cover.querySelectorAll('.cover-prints button')];
+  const pause = cover.querySelector('.pause');
+  const announcer = cover.querySelector('[data-announce]');
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let current = 0;
+  let playing = !motion.matches;
+  let visible = true;
+  let timer;
+  function show(index) {
+    current = (index + scenes.length) % scenes.length;
+    scenes.forEach((img, i) => {
+      img.classList.toggle('current', i === current);
+      img.setAttribute('aria-hidden', String(i !== current));
+      prints[i].setAttribute('aria-pressed', String(i === current));
+    });
+    cover.querySelector('[data-current]').textContent = String(current + 1).padStart(2, '0');
+    cover.style.setProperty('--progress', (current + 1) / scenes.length);
+    announcer.textContent = (current + 1) + ' of ' + scenes.length + ', ' + scenes[current].alt;
   }
-  window.addEventListener("scroll",function(){
-    if(!ticking){
-      ticking=true;
-      requestAnimationFrame(updateProgress);
+  function playback() {
+    clearInterval(timer);
+    if (playing && visible && !document.hidden && !film.open) {
+      timer = setInterval(() => show(current + 1), 7500);
     }
-  },{passive:true});
-  updateProgress();
+    cover.querySelector('.cover-scenes').classList.toggle('paused', !playing);
+    pause.classList.toggle('stopped', !playing);
+    pause.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
+    announcer.setAttribute('aria-live', playing ? 'off' : 'polite');
+  }
+  function choose(index) {
+    playing = false;
+    playback();
+    show(index);
+  }
+  const step = dir => choose(current + dir);
+  prints.forEach((button, i) => button.addEventListener('click', () => choose(i)));
+  cover.querySelectorAll('[data-step]').forEach(button => {
+    button.addEventListener('click', () => step(Number(button.dataset.step)));
+  });
+  pause.addEventListener('click', () => {
+    playing = !playing;
+    playback();
+  });
+  arrowKeys(() => visible && !film.open, step);
+  swipePhotos(cover, step);
+  document.addEventListener('visibilitychange', playback);
+  motion.addEventListener('change', () => {
+    playing = !motion.matches;
+    playback();
+  });
+  new IntersectionObserver(([entry]) => {
+    visible = entry.intersectionRatio >= .35;
+    playback();
+  }, {threshold:.35}).observe(cover);
+  film.addEventListener('close', playback);
+  cover.querySelector('.watch').addEventListener('click', () => clearInterval(timer));
+  show(0);
+  playback();
+}
+
+document.querySelectorAll('dialog').forEach(dialog => {
+  dialog.querySelector('[data-dismiss]').addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target === dialog && dialog.classList.contains('movie')) dialog.close();
+  });
+  dialog.addEventListener('close', () => document.documentElement.classList.remove('viewing'));
 });
 
-/* V130 — bidirectional section fades.
-   Only opacity changes; scrolling itself stays completely native. */
-document.addEventListener("DOMContentLoaded",function(){
-  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  if(!("IntersectionObserver" in window))return;
-  const items=document.querySelectorAll(
-    ".vv-stories-intro,.vv-about-intro,.vv-about-story,.vv-about-team,"+
-    ".vv-portfolio-intro,.vv-portfolio-event,.vv-portfolio-closing,"+
-    ".section,.contact-v17-main,.booking-page,.photo-collections"
-  );
-  items.forEach(function(el){el.classList.add("vv-clean-fade")});
-  const io=new IntersectionObserver(function(entries){
-    entries.forEach(function(entry){
-      entry.target.classList.toggle("vv-clean-visible",entry.isIntersecting);
+if (film) {
+  const frame = film.querySelector('iframe');
+  document.querySelectorAll('[data-video]').forEach(button => {
+    button.addEventListener('click', () => {
+      const id = encodeURIComponent(button.dataset.video);
+      film.querySelector('a').href = 'https://www.youtube.com/watch?v=' + id;
+      frame.title = button.getAttribute('aria-label');
+      frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1';
+      film.showModal();
+      document.documentElement.classList.add('viewing');
     });
-  },{
-    threshold:.08,
-    rootMargin:"-5% 0px -5% 0px"
   });
-  items.forEach(function(el){io.observe(el)});
+  film.addEventListener('close', () => frame.removeAttribute('src'));
+}
+
+// Keep external image failures from leaving broken tiles or a blank viewer.
+function handleImageError(img) {
+  if (img.hasAttribute('data-poster')) {
+    img.removeAttribute('data-poster');
+    img.src = img.src.replace('maxresdefault.jpg','hqdefault.jpg');
+  } else if (img.hasAttribute('data-remote-photo') || img.src.startsWith('https://i.ytimg.com/')) {
+    img.removeAttribute('data-remote-photo');
+    img.alt = 'Preview unavailable';
+    img.src = 'assets/vivaha-vibes-story-emblem.png';
+  }
+}
+document.addEventListener('error', event => {
+  if (event.target instanceof HTMLImageElement) handleImageError(event.target);
+}, true);
+document.querySelectorAll('[data-poster],[data-remote-photo]').forEach(img => {
+  if (img.complete && !img.naturalWidth) handleImageError(img);
 });
 
-/* V131 — real bidirectional fade. Visual only: no wheel/touch/scroll
-   interception and no scroll-position changes. */
-document.addEventListener("DOMContentLoaded",function(){
-  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  if(!("IntersectionObserver" in window))return;
-
-  const selectors=[
-    "main .section",
-    "main .photo-section-head",
-    "main .photo-collections > *",
-    "main .vv-stories-intro",
-    "main .vv-about-intro",
-    "main .vv-about-story",
-    "main .vv-about-team",
-    "main .vv-about-principles",
-    "main .vv-portfolio-intro",
-    "main .vv-portfolio-event",
-    "main .vv-portfolio-event-head",
-    "main .vv-event-grid .portfolio-shot",
-    "main .vv-portfolio-closing",
-    "main .contact-v17-main > *",
-    "main .booking-page > *",
-    "main .booking-layout > *"
-  ];
-
-  const set=new Set();
-  selectors.forEach(function(selector){
-    document.querySelectorAll(selector).forEach(function(el){
-      /* Never fade the homepage hero, nav, or fixed UI. */
-      if(el.closest(".hero-slideshow") || el.closest(".nav"))return;
-      set.add(el);
-    });
-  });
-
-  const items=Array.from(set);
-  items.forEach(function(el){
-    el.classList.add("vv-v131-fade");
-  });
-
-  const io=new IntersectionObserver(function(entries){
-    entries.forEach(function(entry){
-      entry.target.classList.toggle("vv-v131-visible",entry.isIntersecting);
-    });
-  },{
-    threshold:0.02,
-    rootMargin:"-2% 0px -2% 0px"
-  });
-
-  items.forEach(function(el){io.observe(el)});
-});
-
-
-
-/* V134 — one site-wide visual observer.
-   It never listens to wheel/touch/scroll and never changes scroll position.
-   Every meaningful visual element gets the same slow bidirectional fade,
-   including footer logos, images, text, buttons and captions. */
-document.addEventListener("DOMContentLoaded",function(){
-  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  if(!("IntersectionObserver" in window))return;
-
-  const selectors=[
-    /* typography */
-    "main h1","main h2","main h3","main h4",
-    "main p","main .kicker","main em","main strong","main small",
-    /* controls and links */
-    "main a","main button","main .btn",
-    /* imagery */
-    "main img","main picture","main video",
-    /* visual cards / blocks */
-    "main .card","main .photo-card","main .collection-card",
-    "main .portfolio-shot","main .film-card","main .service-card",
-    "main .team-card","main .story-card",
-    /* sections and editorial groups */
-    "main > section",
-    "main .section-title","main .section-copy",
-    /* footer — explicitly included */
-    "footer h1","footer h2","footer h3","footer h4",
-    "footer p","footer span","footer small","footer strong",
-    "footer a","footer button","footer img","footer svg",
-    "footer .vv-footer-main > *",
-    "footer .vv-footer-column > *",
-    "footer .vv-footer-bottom > *",
-    /* other page-level content */
-    "main .vv-portfolio-intro",
-    "main .vv-portfolio-event",
-    "main .vv-portfolio-event-head",
-    "main .vv-portfolio-closing",
-    "main .vv-stories-intro",
-    "main .vv-about-intro",
-    "main .vv-about-story",
-    "main .vv-about-team",
-    "main .vv-about-principles"
-  ];
-
-  const set=new Set();
-  selectors.forEach(function(selector){
-    document.querySelectorAll(selector).forEach(function(el){
-      /* Do not animate fixed navigation or modal backdrops. */
-      if(el.closest(".nav"))return;
-      if(el.classList.contains("gallery-backdrop"))return;
-      set.add(el);
-    });
-  });
-
-  const items=Array.from(set);
-
-  items.forEach(function(el){
-    el.classList.remove("vv-home-fade","vv-home-visible",
-                        "vv-v131-fade","vv-v131-visible",
-                        "vv-clean-fade","vv-clean-visible");
-    el.classList.add("vv-site-fade");
-
-    /* Anything initially visible in the first viewport should render
-       immediately so there is no startup flash. */
-    const r=el.getBoundingClientRect();
-    if(r.top < window.innerHeight && r.bottom > 0){
-      el.classList.add("vv-site-initial","vv-site-visible");
+// Animate elements only when they enter view. Content stays visible without JS.
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const reveals = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      reveals.unobserve(entry.target);
+      entry.target.animate(
+        [{opacity:0, transform:'translateY(18px)'}, {opacity:1, transform:'translateY(0)'}],
+        {duration:750, easing:'cubic-bezier(.22,.61,.24,1)'}
+      );
     }
-  });
-
-  const io=new IntersectionObserver(function(entries){
-    entries.forEach(function(entry){
-      entry.target.classList.toggle("vv-site-visible",entry.isIntersecting);
-      entry.target.classList.remove("vv-site-initial");
-    });
-  },{
-    threshold:0.035,
-    rootMargin:"-4% 0px -4% 0px"
-  });
-
-  items.forEach(function(el){io.observe(el)});
-});
-
-/* V136 — fade using the site's real HTML structure.
-   This site intentionally has sections directly under <body>, not <main>.
-   Every meaningful child gets a bidirectional fade; hero photos remain
-   untouched, while hero text/CTA and footer content participate. */
-document.addEventListener("DOMContentLoaded",function(){
-  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-  if(!("IntersectionObserver" in window))return;
-
-  const set=new Set();
-  const add=el=>{
-    if(!el)return;
-    if(el.closest(".nav"))return;
-    if(el.closest(".gallery-modal"))return;
-    if(el.classList.contains("hero-slides"))return;
-    if(el.classList.contains("hero-slide"))return;
-    if(el.querySelector(".hero-slide") && el.classList.contains("hero-slideshow"))return;
-    set.add(el);
-  };
-
-  /* Homepage hero: text and controls, never the photograph. */
-  document.querySelectorAll(
-    ".hero-slideshow .hero-content > *, .hero-slideshow .hero-content"
-  ).forEach(add);
-
-  /* Every page-level section and its meaningful direct/near-direct content. */
-  document.querySelectorAll("body > section:not(.hero-slideshow)").forEach(section=>{
-    add(section);
-    section.querySelectorAll(
-      ":scope > *, :scope > * > *, :scope > * > * > *"
-    ).forEach(add);
-  });
-
-  /* Footer — explicitly every content element, including logo/images/text. */
-  document.querySelectorAll("footer, footer *").forEach(el=>{
-    if(el.tagName==="IMG" || el.tagName==="A" || el.tagName==="P" ||
-       el.tagName==="SPAN" || /^H[1-6]$/.test(el.tagName) ||
-       el.tagName==="DIV" || el.tagName==="SVG"){
-      add(el);
-    }
-  });
-
-  /* Other standalone page content not wrapped in sections. */
-  document.querySelectorAll("body > .page-section, body > .section, body > .content-section")
-    .forEach(add);
-
-  const items=Array.from(set);
-  items.forEach(el=>el.classList.add("vv-v136-fade"));
-
-  const io=new IntersectionObserver(entries=>{
-    entries.forEach(entry=>{
-      entry.target.classList.toggle("vv-v136-visible",entry.isIntersecting);
-    });
-  },{
-    threshold:0.01,
-    rootMargin:"0px"
-  });
-
-  items.forEach(el=>io.observe(el));
-});
+  }, {rootMargin:'0px 0px 32px'});
+  document.querySelectorAll('.chapter,.print,.cinema,.team-card,.vv-about-intro,.vv-about-story,.vv-story-card,.vv-prewedding-card,.list-row,.contact-detail-card').forEach(item => reveals.observe(item));
+}

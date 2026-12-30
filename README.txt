@@ -1,20 +1,14 @@
-DARK PREMIUM PHOTOGRAPHY WEBSITE
+Vivaha Vibes | Photography and films
 
-Separate pages included:
-Home, Portfolio, About, Services, Stories, Contact.
+Seven static HTML pages. Publish the root folder without a build step.
+For a local preview, run python3 -m http.server 8000 in this directory and
+open http://localhost:8000/. YouTube playback needs an HTTP(S) origin.
 
-The supplied logo is included at assets/logo.png.
-The site uses sample remote photographs for now. Replace these with your own images.
-Replace YOUR STUDIO, phone, WhatsApp, Instagram and email before publishing.
+styles.css and script.js are shared. Keep rosette.svg at the site root.
+albums.js contains the collections and their captions. The baby photographs
+are remote Pexels samples. Replace them with studio photographs before
+presenting that collection as original work.
 
-To preview: double-click index.html.
-To publish: upload this entire folder to Netlify, Vercel or GitHub Pages.
-
-
-CORRECTED: The supplied wedding photo is now the Home hero image and the supplied Divyaha Vibes logo is preserved without distortion.
-
-
-HERO IMAGE: assets/hero-divyaha-vibes.jpg (uploaded in the latest correction).
-
-
-Latest homepage update: wedding collection includes two uploaded wedding photographs. Critical logo and hero assets are stored in assets/ and referenced locally across pages.
+booking.js opens a prefilled WhatsApp draft. A visitor must tap Send.
+No credentials or server function are needed for this flow. The separate
+api/send-enquiry.js is not used by the form. Never put secrets in public files.
