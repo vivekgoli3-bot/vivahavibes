@@ -79,7 +79,7 @@ a:hover .icon {transform:translate(2px,-2px)}
 @media(max-width:1000px) {
   :root {--bar:74px}
   .nav {display:flex; justify-content:space-between; gap:12px}
-  .menu {display:grid; order:3; flex:none; place-content:center; gap:7px; width:46px; height:46px; margin-right:-10px}
+  .menu {filter:drop-shadow(0 1px 3px #000a); display:grid; order:3; flex:none; place-content:center; gap:7px; width:46px; height:46px; margin-right:-10px}
   .menu span {height:1.5px; width:25px; background:currentColor; transition:transform .25s}
   .menu[aria-expanded=true] span:first-child {transform:translateY(4.25px) rotate(45deg)}
   .menu[aria-expanded=true] span:last-child {transform:translateY(-4.25px) rotate(-45deg)}
@@ -172,21 +172,35 @@ a:hover .icon {transform:translate(2px,-2px)}
   .primary {padding-inline:20px; min-height:50px; gap:16px}
 }
 @media(max-aspect-ratio:1/1), (max-width:720px) and (min-height:540px) {
-  .cover {align-items:end; --base:max(19px,env(safe-area-inset-bottom))}
+  .cover {
+    align-items:end;
+    --base:max(19px,env(safe-area-inset-bottom));
+    --headline:clamp(60px,min(16.6vw,10svh),130px);
+    --action-gap:clamp(28px,4.2svh,54px);
+    --controls-space:calc(var(--base) + clamp(80px,11svh,134px));
+  }
   .cover-scenes img {
     width:100%; height:78%; object-position:50% 34%;
     mask-image:linear-gradient(#000 62%, transparent 100%);
     -webkit-mask-image:linear-gradient(#000 62%, transparent 100%);
   }
-  .cover-scenes img:nth-child(3) {width:100%; height:56%; object-position:59% 100%; mask-image:none; -webkit-mask-image:none}
+  /* This couple is at the bottom of a wide photograph. Reserve the caption
+     and control space below the horizon, even with the browser bars visible. */
+  .cover-scenes img:nth-child(3) {
+    width:100%;
+    height:min(63%,calc(100% - var(--controls-space) - var(--action-gap) - 1.8 * var(--headline) - 90px));
+    object-position:59% 100%;
+    mask-image:linear-gradient(#000 90%,transparent);
+    -webkit-mask-image:linear-gradient(#000 90%,transparent);
+  }
   .cover-scenes:after {
     background:linear-gradient(0deg,#100b08 0%,#150e09eb 19%,#140d09ac 38%,transparent 61%,transparent 76%,#0a0604aa);
   }
   .cover-scenes:has(img:nth-child(3).current):after {
-    background:linear-gradient(0deg,#100b08, #150e09 44%, transparent 49%,transparent 76%,#0a0604aa);
+    background:linear-gradient(0deg,#100b08,transparent 55%,transparent 76%,#0a0604aa);
   }
-  .cover-type {padding-top:max(45svh,225px); padding-bottom:calc(var(--base) + clamp(80px,11svh,134px))}
-  .cover h1 {font-size:clamp(60px,min(16.6vw,10svh),130px); margin:20px 0 30px}
+  .cover-type {padding-top:max(45svh,225px); padding-bottom:var(--controls-space)}
+  .cover h1 {font-size:var(--headline); margin:20px 0 var(--action-gap)}
   .cover .eyebrow {font-size:10px; gap:12px; letter-spacing:.18em}
   .cover .eyebrow:before {width:26px}
   .cover-strip {grid-template-columns:1fr auto}
@@ -206,7 +220,7 @@ a:hover .icon {transform:translate(2px,-2px)}
   .turn {justify-content:center; min-width:44px; gap:6px}
 }
 @media(max-width:480px) {
-  .cover h1 {margin:15px 0 24px}
+  .cover h1 {margin-top:15px}
   .cover .eyebrow {font-size:9px}
   .turn {justify-content:flex-end; font-size:9px; letter-spacing:.13em}
   .count i {width:clamp(28px,10vw,45px)}
@@ -388,7 +402,7 @@ dialog::backdrop {background:#090807ec}
 .team-info p {font-size:14px; margin-top:10px}
 .vv-about-closing,.vv-stories-quote,.contact-v17-bottom-copy {display:grid; justify-items:center; text-align:center; padding:var(--space) var(--pad); gap:26px; background:#1c1915; border-top:1px solid var(--rule)}
 .vv-page-hero {min-height:clamp(410px,64svh,740px)}
-.vv-page-hero>img {object-position:50% 46%}
+.vv-page-hero>img {object-position:50% 24%}
 .section {padding-block:var(--space)}
 .list {margin-top:30px}
 .list-row {border-top:1px solid var(--rule); padding-block:clamp(26px,3.2vw,56px); display:grid; grid-template-columns:5% minmax(0,1fr) minmax(0,.8fr) auto; gap:28px; align-items:center}
@@ -434,6 +448,7 @@ dialog::backdrop {background:#090807ec}
   .vv-about-hero-image img {object-position:50% 54%}
   .vv-stories-hero-image img {object-position:50% 60%}
   .vv-page-hero {min-height:460px}
+  .vv-page-hero>img {object-position:50% 19%}
   .vv-about-hero-shade,.vv-stories-hero-shade,.vv-page-hero-shade {background:linear-gradient(0deg,#0a0806e6, #0a080663 57%,transparent 69%,#0a080690)}
   .vv-about-hero-content,.vv-stories-hero-content,.vv-page-hero-content {padding-bottom:37px}
   .vv-about-principles,.vv-wedding-gallery {grid-template-columns:1fr; gap:36px}
@@ -586,7 +601,6 @@ img[src$="story-emblem.png"]:not(.vv-footer-contact-emblem img) {object-fit:cont
 @media(max-aspect-ratio:1/1), (max-width:720px) and (min-height:540px) {
   .cover-scenes:before {top:auto; left:100%; bottom:-6%; width:84vw; transform:translateX(-48%); z-index:1; opacity:.115}
   .cover-scenes:after {z-index:0}
-  .cover h1 {margin-bottom:clamp(28px,4.2svh,54px)}
   .cover h1 em {max-width:100%}
   .booking-copy:before {display:none}
 }
@@ -617,7 +631,7 @@ img[src$="story-emblem.png"]:not(.vv-footer-contact-emblem img) {object-fit:cont
   .signature path {animation:trace 1.4s .45s cubic-bezier(.3,.6,.3,1) backwards}
   .cover-scenes img {transform:scale(1.035); transition:opacity 1.15s,transform 0s 1.2s}
   .cover-scenes img.current {transform:scale(1); transition:opacity 1.15s,transform 8.7s ease-out}
-  .cover-scenes.paused img {transition:opacity .65s,transform .65s; transform:none}
+  .cover-scenes.paused img {transition:opacity .65s,transform 1s; transform:none}
   .links.open,dialog[open],dialog[open]::backdrop {animation:appear .24s ease-out}
   .round {transition:color .3s,background .3s,border-color .3s,transform .2s}
   .round:active {transform:scale(.92)}
