@@ -75,63 +75,43 @@ const cover = document.querySelector('.cover');
 const film = document.querySelector('.movie');
 if (cover) {
   const scenes = [...cover.querySelectorAll('.cover-scenes img')];
-  const prints = [...cover.querySelectorAll('.cover-prints button')];
-  const pause = cover.querySelector('.pause');
-  const announcer = cover.querySelector('[data-announce]');
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
   let current = 0;
-  let playing = !motion.matches;
   let visible = true;
   let timer;
-  function show(index) {
-    current = (index + scenes.length) % scenes.length;
-    scenes.forEach((img, i) => {
-      img.classList.toggle('current', i === current);
-      img.setAttribute('aria-hidden', String(i !== current));
-      prints[i].setAttribute('aria-pressed', String(i === current));
+
+  function advance() {
+    const next = (current + 1) % scenes.length;
+    if (!scenes[next].complete) return;
+    if (!scenes[next].naturalWidth) {
+      scenes.splice(next, 1);
+      if (next < current) current--;
+      if (scenes.length < 2) clearInterval(timer);
+      return;
+    }
+    // Keep the last frame opaque under the incoming one throughout the fade.
+    scenes.forEach((photo, i) => {
+      photo.classList.toggle('outgoing', i === current);
+      photo.classList.toggle('current', i === next);
+      photo.setAttribute('aria-hidden', String(i !== next));
     });
-    cover.querySelector('[data-current]').textContent = String(current + 1).padStart(2, '0');
-    cover.style.setProperty('--progress', (current + 1) / scenes.length);
-    announcer.textContent = (current + 1) + ' of ' + scenes.length + ', ' + scenes[current].alt;
+    current = next;
   }
   function playback() {
     clearInterval(timer);
-    if (playing && visible && !document.hidden && !film.open) {
-      timer = setInterval(() => show(current + 1), 7500);
+    if (visible && !document.hidden && !film.open && !motion.matches && scenes.length > 1) {
+      timer = setInterval(advance, 7500);
     }
-    cover.querySelector('.cover-scenes').classList.toggle('paused', !playing);
-    pause.classList.toggle('stopped', !playing);
-    pause.setAttribute('aria-label', playing ? 'Pause slideshow' : 'Play slideshow');
-    announcer.setAttribute('aria-live', playing ? 'off' : 'polite');
   }
-  function choose(index) {
-    playing = false;
-    playback();
-    show(index);
-  }
-  const step = dir => choose(current + dir);
-  prints.forEach((button, i) => button.addEventListener('click', () => choose(i)));
-  cover.querySelectorAll('[data-step]').forEach(button => {
-    button.addEventListener('click', () => step(Number(button.dataset.step)));
-  });
-  pause.addEventListener('click', () => {
-    playing = !playing;
-    playback();
-  });
-  arrowKeys(() => visible && !film.open, step);
-  swipePhotos(cover, step);
   document.addEventListener('visibilitychange', playback);
-  motion.addEventListener('change', () => {
-    playing = !motion.matches;
-    playback();
-  });
-  new IntersectionObserver(([entry]) => {
-    visible = entry.intersectionRatio >= .35;
-    playback();
-  }, {threshold:.35}).observe(cover);
+  motion.addEventListener('change', playback);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.intersectionRatio >= .35;
+      playback();
+    }, {threshold:.35}).observe(cover);
+  }
   film.addEventListener('close', playback);
-  cover.querySelector('.watch').addEventListener('click', () => clearInterval(timer));
-  show(0);
   playback();
 }
 
@@ -176,17 +156,69 @@ document.querySelectorAll('[data-poster],[data-remote-photo]').forEach(img => {
   if (img.complete && !img.naturalWidth) handleImageError(img);
 });
 
-// Animate elements only when they enter view. Content stays visible without JS.
-if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const reveals = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      reveals.unobserve(entry.target);
-      entry.target.animate(
-        [{opacity:0, transform:'translateY(18px)'}, {opacity:1, transform:'translateY(0)'}],
-        {duration:750, easing:'cubic-bezier(.22,.61,.24,1)'}
-      );
+// Reveal a section when it actually enters the screen. Reset only after it
+// has gone completely past an edge, so small changes in direction never flash.
+function setupScrollMotion() {
+  const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const targets = document.querySelectorAll([
+    '.chapter', '.print', '.cinema-art', '.cinema > div', '.vv-about-intro',
+    '.vv-about-team-heading', '.team-card', '.vv-about-closing', '.list-row',
+    '.vv-stories-intro', '.vv-story-card', '.vv-prewedding-heading',
+    '.vv-prewedding-card', '.vv-stories-quote', '.contact-detail-card',
+    '.contact-v17-bottom-copy', '.submit-row', '.vv-footer-main', '.vv-footer-bottom'
+  ].join(','));
+  const hero = document.querySelector('.cover, .vv-about-hero, .vv-stories-hero, .vv-page-hero');
+  const photo = hero?.querySelector('.cover-scenes, .vv-about-hero-image, .vv-stories-hero-image, .vv-page-hero > img');
+  const copy = hero?.querySelector('.cover-type, .vv-about-hero-content, .vv-stories-hero-content, .vv-page-hero-content');
+  let frame = 0;
+  let observer;
+
+  // Native scrolling stays in control. Offset just the image and headline.
+  function draw() {
+    frame = 0;
+    const height = hero.offsetHeight;
+    const distance = Math.max(0, Math.min(window.scrollY, height));
+    const progress = distance / Math.max(height, 1);
+    photo.style.translate = '0 ' + (distance * .18) + 'px';
+    copy.style.translate = '0 ' + (distance * -.045) + 'px';
+    copy.style.opacity = String(Math.max(0, Math.min(1, 1.2 - progress * 1.55)));
+  }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(draw);
+  }
+  function configure() {
+    if (preference.matches) {
+      observer?.disconnect();
+      targets.forEach(el => el.classList.remove('in-view', 'waiting'));
+      cancelAnimationFrame(frame);
+      frame = 0;
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      if (photo && copy) {
+        photo.style.translate = copy.style.translate = copy.style.opacity = '';
+      }
+      return;
     }
-  }, {rootMargin:'0px 0px 32px'});
-  document.querySelectorAll('.chapter,.print,.cinema,.team-card,.vv-about-intro,.vv-about-story,.vv-story-card,.vv-prewedding-card,.list-row,.contact-detail-card').forEach(item => reveals.observe(item));
+    observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        const el = entry.target;
+        if (!entry.isIntersecting) {
+          const above = entry.boundingClientRect.bottom <= 0;
+          el.style.setProperty('--rise', above ? '-22px' : '36px');
+          el.classList.add('in-view', 'waiting');
+        } else if (entry.intersectionRatio >= .06) {
+          el.classList.remove('waiting');
+        }
+      }
+    }, {threshold:[0, .06]});
+    targets.forEach(el => observer.observe(el));
+    if (photo && copy) {
+      window.addEventListener('scroll', schedule, {passive:true});
+      window.addEventListener('resize', schedule, {passive:true});
+      schedule();
+    }
+  }
+  preference.addEventListener('change', configure);
+  configure();
 }
+if ('IntersectionObserver' in window) setupScrollMotion();
