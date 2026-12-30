@@ -4,8 +4,8 @@ Seven static HTML pages. Publish the root folder without a build step.
 For a local preview, run python3 -m http.server 8000 in this directory and
 open http://localhost:8000/. YouTube playback needs an HTTP(S) origin.
 
-styles.css and script.js are shared. Playfair Display and Manrope load
-from Google Fonts. The booking page uses assets/vivaha-vibes-form-logo.jpeg.
+styles.css and script.js are shared. Cinzel, Cinzel Decorative, Great Vibes
+and Manrope load from Google Fonts. The booking page uses assets/vivaha-vibes-form-logo.jpeg.
 albums.js contains the collections and their captions. The baby photographs
 are remote Pexels samples. Replace them with studio photographs before
 presenting that collection as original work.

@@ -6,7 +6,9 @@
   --gold: #f4c27b;
   --muted: #d0bfb7;
   --rule: rgb(241 194 135 / .24);
-  --display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --caps: "Cinzel", Georgia, serif;
+  --display: "Cinzel Decorative", var(--caps);
+  --script: "Great Vibes", "Snell Roundhand", "Apple Chancery", cursive;
   --foil: linear-gradient(114deg,#e5a652,#ffe0a0 43%,#f0b75e 88%);
   --pad: clamp(20px, 5.6vw, 108px);
   --bar: clamp(78px, 6.9vw, 100px);
@@ -34,17 +36,23 @@ button {cursor:pointer; border:0; padding:0; background:none}
 button:focus-visible,a:focus-visible {outline:2px solid var(--gold); outline-offset:4px}
 [hidden] {display:none!important}
 .sr {position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
-h1,h2,h3,.frame-name {font:500 clamp(34px,3.8vw,68px)/1.16 var(--display); letter-spacing:-.027em; text-wrap:balance}
-h1 {font-size:clamp(39px,5.2vw,92px); line-height:1.1}
-h3 {font-size:clamp(23px,2vw,38px); letter-spacing:-.015em}
-:is(h1,h2) em {color:var(--gold); font-weight:inherit}
+h1,h2,h3,.frame-name {font:400 clamp(28px,3.15vw,56px)/1.26 var(--display); text-wrap:balance}
+h1 {font-size:clamp(35px,4.5vw,84px); line-height:1.16}
+h3,.frame-name {font:600 clamp(20px,1.65vw,34px)/1.4 var(--caps); letter-spacing:.015em}
+:is(h1,h2) em {
+  font:400 1.34em/1 var(--script); color:var(--gold); letter-spacing:0; white-space:nowrap;
+}
 ::selection {background:#72293c; color:#fff5de}
 :is(.chapter,.vv-about-team-heading,.vv-stories-intro,.vv-prewedding-heading) h2:after,
 .cover h1 span:after {
   content:""; display:inline-block; vertical-align:middle; margin-left:.42em;
   width:1.95em; aspect-ratio:160/44; background:url("flourish.svg") center/contain no-repeat;
 }
-.cover h1 span:after {width:1.52em; margin-left:.28em}
+.cover h1 span:after {width:1.3em; margin-left:.22em; vertical-align:.15em}
+@media(max-width:540px) {
+  h2 {font-size:clamp(23px,6.2vw,30px)}
+  :is(.chapter,.vv-about-team-heading,.vv-stories-intro,.vv-prewedding-heading) h2:after {width:1.6em}
+}
 .contact-intro h1:before {
   content:""; display:block; width:92px; aspect-ratio:160/44;
   margin:0 auto 18px; background:url("flourish.svg") center/contain no-repeat;
@@ -55,56 +63,109 @@ h3 {font-size:clamp(23px,2vw,38px); letter-spacing:-.015em}
 }
 :where(main,footer,section,article,div,nav,form,header) > * {min-inline-size:0}
 .vv-footer-label {
-  display:block; color:var(--gold); font:600 11px/1.6 var(--sans); letter-spacing:.12em;
+  display:block; color:var(--gold); font:600 11px/1.6 var(--caps); letter-spacing:.12em;
 }
 .line-link,.vv-stories-scroll,.vv-about-closing a,.vv-stories-quote a,.vv-prewedding-meta a,.contact-v17-bottom a,.vv-footer-cta {
   display:inline-flex; align-items:center; gap:22px; padding-block:10px; border-bottom:1px solid var(--gold);
-  font-size:14px; font-weight:500; line-height:1.5;
+  font:600 14px/1.5 var(--caps); letter-spacing:.035em;
 }
 :where(.line-link,.vv-stories-scroll,.vv-about-closing,.vv-stories-quote,.vv-prewedding-meta,.contact-v17-bottom,.vv-footer-cta,.vv-back-top) .icon {width:20px; height:20px; color:var(--gold); transition:transform .3s}
 @media(hover:hover) and (pointer:fine) {a:hover {color:var(--gold)}}
 .round {display:inline-grid; place-items:center; border-radius:50%; width:48px; height:48px; flex:none; border:1px solid rgb(237 220 192 / .42); transition:background .25s,color .25s,border-color .25s}
 .round .icon {width:23px; height:23px}
+/* Main navigation */
 .nav {
-  position:sticky; top:0; z-index:20; padding-inline:var(--pad); height:var(--bar);
-  display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:24px;
-  background:var(--ink); border-bottom:1px solid var(--rule); transition:background-color .4s,border-color .4s;
+  position:sticky; top:0; z-index:20; padding-inline:clamp(20px,4vw,92px); height:var(--bar);
+  display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); align-items:center; gap:18px;
+  background-color:var(--ink); border-bottom:1px solid var(--rule); transition:background-color .4s,border-color .4s;
 }
-:where(.page-index,.page-about,.page-stories,.page-services) .nav {position:fixed; inset:0 0 auto; background:transparent; border-bottom-color:transparent}
-.nav.solid {background:#130c0efa; border-bottom-color:var(--rule)}
+:where(.page-index,.page-about,.page-stories,.page-services) .nav {
+  position:fixed; inset:0 0 auto; background-color:transparent; border-bottom-color:transparent;
+  background-image:linear-gradient(#12060b8f,transparent); text-shadow:0 1px 6px #100509dc;
+}
+.nav.solid {background-color:#130c0efa; border-bottom-color:var(--rule)}
 .logo-link {justify-self:start; display:block; margin-left:-1.5%; flex:none}
-.logo {width:clamp(175px,14.6vw,262px)}
-.links {display:flex; align-items:center; gap:clamp(16px,2.5vw,49px)}
-.album-sign,.albums a,#viewMode,.viewer-name,.vv-footer-bottom {font:500 11px/1.4 var(--sans); letter-spacing:.15em; text-transform:uppercase}
-.links a {position:relative; padding:13px 0; font-size:clamp(14px,1.05vw,19px); font-weight:500; line-height:1.3}
+.logo {width:clamp(175px,15.5vw,262px)}
+.links {display:flex; align-items:center; gap:clamp(17px,2vw,44px)}
+.album-sign,.albums a,#viewMode,.viewer-name,.vv-footer-bottom {font:600 11px/1.4 var(--caps); letter-spacing:.11em; text-transform:uppercase}
+.links a {
+  position:relative; padding:14px 0; white-space:nowrap;
+  font:600 clamp(14px,1.16vw,21px)/1.35 var(--caps); letter-spacing:.05em;
+}
 .links a[aria-current],.albums [aria-current] {color:var(--gold)}
-
-.cta {display:inline-flex; justify-self:end; align-items:center; gap:14px; padding:13px 20px; border:1px solid #f6debaad; border-radius:5px}
-.cta .icon {width:17px; height:17px}
+.links a:before,.links a:after {
+  content:""; position:absolute; pointer-events:none; opacity:0;
+  transition:opacity .34s,transform .55s var(--ease);
+}
+@media(min-width:1001px) {
+  .links a:before {
+    bottom:3px; left:calc(50% - 3px); width:6px; height:6px;
+    border:1px solid var(--gold); background:#642333; transform:rotate(45deg) scale(0);
+  }
+  .links a:after {
+    bottom:5.5px; left:0; width:100%; height:1px; transform:scaleX(0);
+    background:linear-gradient(90deg,transparent,var(--gold) calc(50% - 7px),transparent calc(50% - 6px) calc(50% + 6px),var(--gold) calc(50% + 7px),transparent);
+  }
+  .links a:is([aria-current],:focus-visible,:hover):before {opacity:1; transform:rotate(45deg) scale(1)}
+  .links a:is([aria-current],:focus-visible,:hover):after {opacity:1; transform:scaleX(1)}
+}
+.primary,.cta,.booking-link {
+  font:600 clamp(13px,1.02vw,18px)/1.4 var(--caps); letter-spacing:.044em; white-space:nowrap;
+}
+.cta,.booking-link {
+  display:inline-flex; justify-self:end; align-items:center; min-height:44px;
+  padding:10px clamp(11px,1.2vw,22px); gap:10px; color:#ffda9f;
+  border:1px solid #f4c27b9c; border-radius:2px; background-color:#260b1399;
+}
+.cta .icon,.booking-link .icon {width:16px; height:16px}
 .menu,.mobile-book {display:none}
 @media(max-width:1000px) {
   :root {--bar:74px}
-  .nav {display:flex; justify-content:space-between; gap:12px}
-  .menu {filter:drop-shadow(0 1px 3px #000a); display:grid; order:3; flex:none; place-content:center; gap:7px; width:46px; height:46px; margin-right:-10px}
-  .menu span {height:1.5px; width:25px; background:currentColor; transition:transform .25s}
-  .menu[aria-expanded=true] span:first-child {transform:translateY(4.25px) rotate(45deg)}
-  .menu[aria-expanded=true] span:last-child {transform:translateY(-4.25px) rotate(-45deg)}
+  .nav {display:flex; justify-content:space-between; gap:12px; padding-inline:var(--pad)}
+  .menu {
+    display:grid; place-content:center; justify-items:center; position:relative;
+    order:3; flex:none; gap:10px; width:46px; height:46px; margin-right:-8px;
+    color:#ffe0a9; filter:drop-shadow(0 1px 3px #000b);
+  }
+  .menu span {height:1.5px; width:27px; background:currentColor; transition:transform .35s var(--ease)}
+  .menu:before {
+    content:""; position:absolute; top:50%; left:50%; width:5px; height:5px;
+    transform:translate(-50%,-50%) rotate(45deg); background:currentColor; transition:opacity .2s;
+  }
+  .menu[aria-expanded=true]:before {opacity:0}
+  .menu[aria-expanded=true] span:first-child {transform:translateY(5.75px) rotate(45deg)}
+  .menu[aria-expanded=true] span:last-child {transform:translateY(-5.75px) rotate(-45deg)}
   .nav:has(.links.open){background:var(--ink)}
-  .links {display:none; position:absolute; top:100%; inset-inline:0; background:var(--ink); border-bottom:1px solid var(--rule); max-height:calc(100vh - var(--bar)); max-height:calc(100dvh - var(--bar)); overflow:auto; padding:8px var(--pad) 24px; box-shadow:0 22px 32px #0004}
-  .links.open,.links .mobile-book {display:block}
-  .links a {display:block; font:500 21px/1.5 var(--sans); text-transform:none; letter-spacing:-.02em; border-top:1px solid var(--rule)}
-
-  .mobile-book {color:var(--gold)}
-  .cta {margin-left:auto}
+  .links {
+    display:none; position:absolute; top:100%; inset-inline:0;
+    background:radial-gradient(ellipse at 50% 0%,#42111e,transparent 80%),var(--ink);
+    border-block:1px solid var(--rule); max-height:calc(100vh - var(--bar)); max-height:calc(100dvh - var(--bar));
+    overflow:auto; overscroll-behavior:contain; padding:14px var(--pad) max(20px,env(safe-area-inset-bottom));
+    box-shadow:0 22px 32px #0004;
+  }
+  .links.open {display:flex; flex-direction:column; gap:0}
+  .links a {
+    flex:none; display:block; padding:0 26px; min-width:60%; text-align:center;
+    font:400 clamp(20px,3.1svh,27px)/clamp(48px,7.2svh,66px) var(--display);
+    letter-spacing:.04em;
+  }
+  .links a:before,.links a:after {
+    top:calc(50% - 3px); width:6px; height:6px; background:var(--gold); transform:rotate(45deg);
+  }
+  .links a:before {left:6px}
+  .links a:after {right:6px}
+  .links a:is([aria-current],:focus-visible):before,.links a:is([aria-current],:focus-visible):after {opacity:1}
+  .links .mobile-book {margin-top:10px; border-top:1px solid var(--rule); font:400 33px/1.75 var(--script); letter-spacing:0; color:var(--gold)}
+  .nav .cta,.nav .booking-link {margin-left:auto}
 }
-@media(max-width:620px) {.cta {display:none} .logo{width:166px} .logo-link{margin-left:-14px}}
+@media(max-width:620px) {
+  .cta,.booking-link {display:none}
+  .logo {width:166px}
+  .logo-link {margin-left:-14px}
+}
+@media(min-width:621px) and (max-width:1000px) {.links .mobile-book {display:none}}
 
 /* Homepage */
-.primary,.cta,.booking-link {font:600 clamp(14px,1vw,17px)/1.4 var(--sans)}
-.booking-link {display:inline-flex; justify-self:end; align-items:center; min-height:44px; gap:10px}
-.booking-link .icon {width:17px; height:17px}
-@media(max-width:1000px) {.booking-link {margin-left:auto}}
-@media(max-width:620px) {.booking-link {display:none}}
 .primary {
   display:inline-flex; align-items:center; gap:18px;
   margin-top:clamp(22px,4svh,42px); padding:0 23px;
@@ -136,20 +197,20 @@ h3 {font-size:clamp(23px,2vw,38px); letter-spacing:-.015em}
 }
 .cover-type {padding:calc(var(--bar) + 30px) var(--pad) var(--bar); width:fit-content}
 .eyebrow,.vv-stories-overline {
-  font:500 clamp(11px,.9vw,15px)/1.5 var(--sans); text-transform:uppercase;
+  font:600 clamp(11px,.9vw,15px)/1.5 var(--caps); text-transform:uppercase;
   color:#ffdfac; letter-spacing:.18em;
 }
 .cover h1 {
-  font-size:clamp(48px,min(6.6vw,11.5svh),128px); line-height:1.08;
+  font-size:clamp(40px,min(6.15vw,10.9svh),122px); line-height:1.14;
   margin-top:clamp(16px,2.2svh,30px);
-  letter-spacing:-.03em; color:var(--paper); text-shadow:0 2px 18px #12060b50;
+  letter-spacing:-.015em; color:var(--paper); text-shadow:0 2px 18px #12060b50;
 }
 .cover h1 em {
-  white-space:nowrap; color:#ffd18c;
+  display:inline-block; font-size:1.34em; line-height:1.08; color:#ffd18c;
 }
 @supports (background-clip:text) or (-webkit-background-clip:text) {
   .cover h1 em {
-    padding:.14em .1em .2em 0; background:linear-gradient(112deg,#ffdc99,#ffe5b4 36%,#ffc163 78%,#ffdb97);
+    padding:.1em .18em .2em .16em; margin:-.1em -.18em -.2em -.16em; background:linear-gradient(112deg,#ffdc99,#ffe5b4 36%,#ffc163 78%,#ffdb97);
     -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:none;
   }
 }
@@ -159,7 +220,7 @@ h3 {font-size:clamp(23px,2vw,38px); letter-spacing:-.015em}
 @media(max-aspect-ratio:1/1), (max-width:740px) and (min-height:540px) {
   .cover {
     align-items:end;
-    --headline:clamp(40px,min(12.6vw,8.6svh),92px);
+    --headline:clamp(37px,min(12.1vw,8svh),88px);
     --caption-space:max(clamp(32px,6svh,82px),env(safe-area-inset-bottom));
   }
   .primary {margin-top:22px; min-height:48px; padding-inline:20px}
@@ -169,7 +230,7 @@ h3 {font-size:clamp(23px,2vw,38px); letter-spacing:-.015em}
   }
   /* Leave space beneath the horizon for the headline on portrait displays. */
   .cover-scenes img:nth-child(3) {
-    height:calc(100% - var(--caption-space) - 2.16 * var(--headline) - 103px);
+    height:calc(100% - var(--caption-space) - 2.59 * var(--headline) - 103px);
     object-position:59% 100%;
     mask-image:linear-gradient(#000 92%,transparent);
     -webkit-mask-image:linear-gradient(#000 92%,transparent);
@@ -177,7 +238,7 @@ h3 {font-size:clamp(23px,2vw,38px); letter-spacing:-.015em}
   .cover-scenes:after {background:linear-gradient(0deg,#16070cef,#1c060cc7 22%,#1e070d70 35%,transparent 56%,transparent 78%,#16070dbd)}
   .cover-type {padding-top:38svh; padding-bottom:var(--caption-space)}
   .cover h1 {font-size:var(--headline); margin-top:14px}
-  .cover .eyebrow {font-size:clamp(10px,2.6vw,14px); letter-spacing:.13em}
+  .cover .eyebrow {font-size:clamp(10px,2.7vw,14px); letter-spacing:.11em}
 }
 @media(max-height:539px) and (orientation:landscape) {
   :root {--bar:56px}
@@ -203,7 +264,7 @@ h3 {font-size:clamp(23px,2vw,38px); letter-spacing:-.015em}
 }
 .print {display:block}
 .print img,.team-image img,.film-thumbnail img {width:100%; height:100%; object-fit:cover}
-.print>span {display:flex; align-items:center; gap:12px; margin-top:18px; font:500 clamp(22px,2vw,36px)/1.3 var(--display); letter-spacing:-.015em}
+.print>span {display:flex; align-items:center; gap:12px; margin-top:18px; font:600 clamp(19px,1.65vw,30px)/1.4 var(--caps); letter-spacing:.025em}
 .print .icon {margin-left:auto; width:21px; height:21px}
 .cinema {display:grid; grid-template-columns:1.55fr 1fr; align-items:center; gap:6vw; border-top:1px solid var(--rule); padding-block:var(--space)}
 .cinema-art {position:relative; display:block; width:100%; overflow:hidden}
@@ -212,7 +273,7 @@ h3 {font-size:clamp(23px,2vw,38px); letter-spacing:-.015em}
 @media(max-width:760px) {
   .prints,.cinema {grid-template-columns:minmax(0,1fr); gap:38px}
   .print>div {aspect-ratio:1/1.16}
-  .print>span {font-size:24px; margin-top:13px}
+  .print>span {font-size:21px; margin-top:13px}
 }
 
 /* Photo albums. The three frames always live inside the page width. */
@@ -222,7 +283,7 @@ h3 {font-size:clamp(23px,2vw,38px); letter-spacing:-.015em}
 .album-sign {color:var(--gold)}
 .albums {gap:clamp(22px,3vw,60px)}
 .albums a,#viewMode {display:inline-flex; align-items:center; min-height:44px}
-.albums a {position:relative; font-family:var(--sans); text-transform:none; font-size:clamp(15px,1.25vw,21px); letter-spacing:-.015em; line-height:1.2}
+.albums a {position:relative; font-family:var(--caps); text-transform:none; font-size:clamp(14px,1.2vw,20px); letter-spacing:.01em; line-height:1.2}
 .albums a[aria-current]:after {content:""; height:1px; position:absolute; inset:auto 0 0; background:var(--gold)}
 #viewMode {justify-self:end; gap:10px}
 #viewMode:hover {color:var(--gold)}
@@ -249,12 +310,12 @@ h3 {font-size:clamp(23px,2vw,38px); letter-spacing:-.015em}
 @media(hover:hover){.neighbor:hover {opacity:1} .neighbor:hover img {transform:scale(1.035)}}
 .album-controls,.viewer-controls {display:flex; justify-content:center; align-items:center; gap:clamp(20px,3vw,54px)}
 .album-controls>div {text-align:center; width:clamp(235px,20vw,360px)}
-.frame-name {font-size:clamp(20px,1.65vw,30px); font-style:italic; letter-spacing:-.01em}
+.frame-name {font-size:clamp(16px,1.45vw,26px); letter-spacing:.01em}
 .album-controls .count {display:block; color:var(--gold); letter-spacing:.23em; margin-top:12px}
 .proofs {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:40px clamp(16px,3vw,50px); padding-block:48px var(--space)}
 .proofs button {text-align:left; cursor:zoom-in}
 .proofs img {width:100%; aspect-ratio:2/3; object-fit:cover}
-.proofs span {display:block; padding-top:14px; font:500 clamp(17px,1.5vw,26px) var(--display); white-space:pre-wrap}
+.proofs span {display:block; padding-top:14px; font:600 clamp(16px,1.32vw,22px) var(--caps); white-space:pre-wrap}
 .proofs button:hover {color:var(--gold)}
 .viewing {overflow:hidden}
 dialog {position:fixed; inset:0; margin:auto; border:0; background:#0c0b09; padding:0; color:var(--paper)}
@@ -279,7 +340,7 @@ dialog::backdrop {background:#090807ec}
   .album-sign span {display:block}
   .album-sign,#viewMode {font-size:10px; letter-spacing:.1em; gap:8px}
   .albums {grid-area:2/1/3/-1; justify-content:space-between; gap:5px}
-  .albums a {font-size:clamp(13px,3.7vw,17px); white-space:nowrap}
+  .albums a {font-size:clamp(12px,3.55vw,17px); white-space:nowrap}
   .stage {padding:18px 0 24px; gap:18px; min-height:0}
   .triptych {width:calc(100% - 2 * var(--pad)); display:block}
   .mount {margin:auto; width:100%; max-width:clamp(176px,(100svh - var(--bar) - 226px) * .66667,410px)}
@@ -287,7 +348,7 @@ dialog::backdrop {background:#090807ec}
   .album-controls {gap:10px; padding-inline:var(--pad)}
   .album-controls>div {flex:1; max-width:260px}
   .album-controls .round,.viewer-controls .round {width:44px; height:44px}
-  .frame-name {font-size:clamp(15px,4.4vw,20px)}
+  .frame-name {font-size:clamp(13px,3.8vw,18px)}
   .proofs {grid-template-columns:1fr 1fr; gap:24px 14px; padding-top:26px}
   .proofs span {font-size:16px; line-height:1.12; white-space:normal}
   .viewer-controls {gap:10px}
@@ -336,7 +397,7 @@ dialog::backdrop {background:#090807ec}
 .team-card:nth-child(4) {grid-column:2/span 2}
 .team-image {position:relative; aspect-ratio:4/5; overflow:hidden}
 .team-image img {object-position:50% 30%; filter:grayscale(1)}
-.team-name-overlay {position:absolute; inset:auto 0 0; padding:50px 20px 16px; background:linear-gradient(transparent,#080604c4); font:500 clamp(22px,1.95vw,36px) var(--display); letter-spacing:-.015em}
+.team-name-overlay {position:absolute; inset:auto 0 0; padding:50px 20px 16px; background:linear-gradient(transparent,#080604c4); font:600 clamp(20px,1.8vw,32px) var(--caps); letter-spacing:.015em}
 .team-info {padding-top:15px; font-size:14px; color:var(--muted)}
 .vv-about-closing,.vv-stories-quote,.contact-v17-bottom-copy {display:grid; justify-items:center; text-align:center; padding:var(--space) var(--pad); gap:26px; background:radial-gradient(ellipse at 50% 110%,#461021,#1e0d13 75%); border-top:1px solid var(--rule)}
 .vv-page-hero {min-height:clamp(410px,64svh,740px)}
@@ -345,7 +406,7 @@ dialog::backdrop {background:#090807ec}
 .list-row>span:first-child {font-size:13px; color:var(--muted)}
 .list-row {border-top:1px solid var(--rule); padding-block:clamp(26px,3.2vw,56px); display:grid; grid-template-columns:5% minmax(0,1fr) minmax(0,.8fr) auto; gap:28px; align-items:center}
 .list-row:last-child {border-bottom:1px solid var(--rule)}
-.list-row strong {font:500 clamp(23px,2.35vw,43px)/1.18 var(--display); letter-spacing:-.02em}
+.list-row strong {font:600 clamp(19px,1.91vw,36px)/1.27 var(--caps); letter-spacing:.01em}
 .list-row p {margin-top:0}
 .service-arrow svg,.contact-v17-arrow svg,.contact-detail-card svg {width:24px; height:24px; stroke:currentColor; stroke-width:1.35; fill:none; stroke-linecap:round; stroke-linejoin:round; color:var(--gold)}
 .service-arrow,.play-button {display:grid; place-items:center; width:54px; height:54px; border:1px solid var(--rule); border-radius:50%}
@@ -385,7 +446,7 @@ dialog::backdrop {background:#090807ec}
   .vv-wedding-gallery {grid-template-columns:1fr; gap:36px}
   .list-row p {grid-column:2/-1}
   .list-row {column-gap:12px}
-  .list-row strong {font-size:clamp(19px,5.5vw,30px)}
+  .list-row strong {font-size:clamp(16px,4.6vw,26px)}
 }
 @media(max-width:540px) {.team-grid {grid-template-columns:1fr}}
 
@@ -399,7 +460,7 @@ dialog::backdrop {background:#090807ec}
 .contact-detail-card small {font-size:10px; letter-spacing:.2em; color:var(--gold)}
 .detail-value {display:block; font:400 clamp(16px,1.5vw,24px)/1.5 var(--sans); letter-spacing:-.025em; overflow-wrap:anywhere}
 .booking-layout {padding-block:clamp(44px,6vw,106px); display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:6vw; align-items:start}
-.booking-title {font-size:clamp(38px,4.5vw,78px)}
+.booking-title {font-size:clamp(33px,4.1vw,72px)}
 .booking-page,.page-contact main {background:radial-gradient(ellipse at 10% 35%,#390d19,transparent 60%)}
 .booking-image {
   position:relative; margin:32px auto 0; width:min(100%,410px);
@@ -450,7 +511,7 @@ dialog::backdrop {background:#090807ec}
 .vv-footer-brand p {margin:18px 0; font-size:14px; color:var(--muted); line-height:1.6}
 .vv-footer-cta {gap:16px; font-size:14px}
 .vv-footer-column,.vv-footer-contact-copy {display:flex; flex-direction:column; align-items:flex-start; gap:12px}
-.vv-footer-label {font-size:10px; padding-block:6px 12px}
+.vv-footer-label {font-size:12px; padding-block:6px 12px}
 .vv-footer-column a,.vv-footer-contact-copy>span:not(.vv-footer-label) {color:var(--muted); font-size:14px; line-height:1.55}
 .vv-footer-column .icon {width:14px; height:14px; margin-left:3px; color:var(--gold)}
 .vv-footer-contact {display:grid; grid-template-columns:minmax(0,1fr) min(7vw,125px); gap:16px}
@@ -488,7 +549,7 @@ img[src$="story-emblem.png"]:not(.vv-footer-contact-emblem img) {object-fit:cont
 .proofs img {transition:opacity .45s}
 @media(hover:hover) {.proofs button:hover img {opacity:.82}}
 @media(max-width:700px) {
-  :is(.vv-page-hero,.vv-stories-hero,.vv-about-hero) h1 {font-size:clamp(36px,9vw,55px)}
+  :is(.vv-page-hero,.vv-stories-hero,.vv-about-hero) h1 {font-size:clamp(30px,8.15vw,52px)}
 }
 /* Scroll and hover use separate transform layers so either can reverse smoothly. */
 @keyframes enter {from {opacity:0; transform:translateY(18px)} to {opacity:1; transform:none}}
@@ -506,6 +567,13 @@ img[src$="story-emblem.png"]:not(.vv-footer-contact-emblem img) {object-fit:cont
   .cover-scenes img.current,.cover-scenes img.outgoing {transform:scale(1); transition:opacity 1.45s ease-in-out,transform 9s ease-out}
   /* Keep a solid photograph under the fade, then clear it beneath the new crop. */
   .cover-scenes img.outgoing {transition:opacity .7s ease .95s,transform 9s ease-out}
+  .links.open a {animation:enter .48s var(--ease) backwards}
+  .links.open a:nth-child(2) {animation-delay:.035s}
+  .links.open a:nth-child(3) {animation-delay:.07s}
+  .links.open a:nth-child(4) {animation-delay:.105s}
+  .links.open a:nth-child(5) {animation-delay:.14s}
+  .links.open a:nth-child(6) {animation-delay:.175s}
+  .links.open a:nth-child(7) {animation-delay:.21s}
   .links.open,dialog[open],dialog[open]::backdrop {animation:appear .32s var(--ease)}
   .in-view {
     transition:opacity .75s var(--ease),translate .95s var(--ease),color .35s;
@@ -533,15 +601,16 @@ a,button {transition:color .35s, background-color .4s, border-color .4s, transfo
 .field input,.field select,.field textarea {transition:border-color .35s,background-color .35s}
 .field :is(input,select,textarea):focus {border-color:var(--gold); background:#2e1a20}
 @media(hover:hover) and (pointer:fine) {
-  .links a:after,.vv-footer-column a:after {
+  .vv-footer-column a:after {
     content:""; position:absolute; left:0; bottom:8px; width:100%; height:1px;
     background:currentColor; transform-origin:right; transform:scaleX(0); transition:transform .45s var(--ease);
   }
   .vv-footer-column a {position:relative}
   .vv-footer-column a:after {bottom:0}
-  .links a:hover:after,.vv-footer-column a:hover:after {transform-origin:left; transform:scaleX(1)}
+  .vv-footer-column a:hover:after {transform-origin:left; transform:scaleX(1)}
   .primary:hover,.submit-button:hover {transform:translateY(-2px); background-position:100% 50%; color:var(--ink)}
-  .cta:hover,.round:hover,.list-row:hover .service-arrow {color:var(--ink); background:var(--paper); border-color:var(--paper)}
+  .cta:hover,.booking-link:hover {text-shadow:none}
+  .cta:hover,.booking-link:hover,.round:hover,.list-row:hover .service-arrow {color:var(--ink); background:var(--paper); border-color:var(--paper)}
   .list-row:hover .service-arrow svg {color:var(--ink)}
   :is(.print,.team-card,.cinema-art,.film-thumbnail,.featured):hover img {transform:scale(1.055)}
   :is(.film-thumbnail,.cinema-art):hover .play-button {transform:translate(-50%,-50%) scale(1.1); background:#101010a6}
