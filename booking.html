@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Begin Your Story — VIVAHA VIBES</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<style>
+.booking-page{min-height:100vh;padding:128px 6vw 80px;background:#0d0d0d;color:#f4f0e8}
+.booking-layout{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(320px,.72fr);gap:70px;align-items:start}
+.booking-copy{position:sticky;top:120px}
+.booking-kicker{font-size:.62rem;letter-spacing:.28em;opacity:.5}
+.booking-title{font-family:"Cormorant Garamond",serif;font-size:clamp(3.5rem,7vw,6.8rem);font-weight:400;line-height:.88;margin:18px 0}
+.booking-title em{font-weight:400}
+.booking-intro{max-width:590px;line-height:1.8;opacity:.64;margin:0 0 30px}
+.booking-image{position:relative;margin-top:35px;aspect-ratio:4/5;overflow:hidden}
+.booking-image img{width:100%;height:100%;object-fit:cover;display:block}
+.booking-image:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05),rgba(0,0,0,.42))}
+.booking-image-mark{position:absolute;left:20px;bottom:18px;z-index:1;font-size:.58rem;letter-spacing:.2em}
+.booking-form{border-top:1px solid rgba(255,255,255,.22);padding-top:28px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px 20px}
+.field{display:flex;flex-direction:column;gap:8px}
+.field.full{grid-column:1/-1}
+.field label{font-size:.57rem;letter-spacing:.19em;opacity:.55}
+.field input,.field select,.field textarea{width:100%;box-sizing:border-box;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:0;padding:14px;font:inherit;outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:rgba(255,255,255,.7)}
+.field select option{background:#111;color:#fff}
+.field textarea{min-height:120px;resize:vertical}
+.submit-row{margin-top:30px;display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap}
+.submit-button{display:inline-flex;align-items:center;justify-content:space-between;gap:30px;padding:15px 18px;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);font-size:.6rem;letter-spacing:.17em;cursor:pointer}
+.submit-button:hover{background:rgba(255,255,255,.06);border-color:#fff}
+.form-note{font-size:.62rem;opacity:.4;line-height:1.55;max-width:260px}
+.success{display:none;border:1px solid rgba(255,255,255,.28);padding:18px;margin-top:24px;line-height:1.6;font-size:.78rem}
+.success strong{display:block;margin-bottom:4px}
+@media(max-width:900px){
+ .booking-page{padding:100px 22px 55px}
+ .booking-layout{grid-template-columns:1fr;gap:45px}
+ .booking-copy{position:static}
+ .booking-image{max-height:460px;aspect-ratio:16/10;margin-top:28px}
+}
+@media(max-width:650px){
+ .form-grid{grid-template-columns:1fr;gap:20px}
+ .field.full{grid-column:auto}
+ .booking-title{font-size:clamp(3.3rem,16vw,5rem)}
+ .submit-button{width:100%}
+}
+
+/* V39 — Booking image + form side-by-side */
+.booking-page{
+  min-height:100vh;
+}
+.booking-layout{
+  width:min(1240px,92vw);
+  margin:0 auto;
+  display:grid;
+  grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);
+  gap:64px;
+  align-items:start;
+}
+.booking-copy{
+  position:sticky;
+  top:128px;
+}
+.booking-brand-image{
+  width:100%;
+  aspect-ratio:1/1;
+  max-height:none;
+  margin-top:32px;
+  overflow:hidden;
+}
+.booking-brand-image img{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+.booking-layout > section:last-child{
+  min-width:0;
+}
+@media(max-width:900px){
+  .booking-layout{
+    width:auto;
+    grid-template-columns:1fr;
+    gap:42px;
+  }
+  .booking-copy{
+    position:static;
+  }
+  .booking-brand-image{
+    aspect-ratio:1/1;
+    max-height:520px;
+  }
+}
+</style>
+  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+</head>
+<body>
+<header class="nav">
+  <a href="index.html"><img class="logo" src="assets/vivaha-vibes-logo.png" alt="Vivaha Vibes — The Wedding Storytellers"></a>
+  <nav class="links">
+    <a href="index.html">Home</a><a href="portfolio.html">Portfolio</a><a href="about.html">About</a>
+    <a href="services.html">Services</a><a href="stories.html">Stories</a><a class="active" href="contact.html">Contact</a>
+  </nav>
+  <a class="cta" href="booking.html">Book Your Date</a>
+  <button class="menu" type="button" aria-label="Open menu">☰</button>
+</header>
+
+<main class="booking-page">
+  <div class="booking-layout">
+    <section class="booking-copy">
+      <span class="booking-kicker">VIVAHA VIBES · ENQUIRY</span>
+      <h1 class="booking-title">Let's create<br><em>your story.</em></h1>
+      <p class="booking-intro">Tell us about your celebration. Share the essentials and we'll get back to you to discuss your date, vision and photography experience.</p>
+      <div class="booking-image booking-brand-image">
+        <img src="assets/vivaha-vibes-form-logo.jpeg" alt="Vivaha Vibes — The Wedding Storytellers">
+      </div>
+    </section>
+
+    <section>
+      <form class="booking-form" id="bookingForm">
+        <div class="form-grid">
+          <div class="field">
+            <label for="name">YOUR NAME *</label>
+            <input id="name" name="name" required placeholder="Your full name">
+          </div>
+          <div class="field">
+            <label for="phone">WHATSAPP / PHONE *</label>
+            <input id="phone" name="phone" type="tel" required placeholder="+91">
+          </div>
+          <div class="field">
+            <label for="email">EMAIL *</label>
+            <input id="email" name="email" type="email" required placeholder="you@example.com">
+          </div>
+          <div class="field">
+            <label for="date">EVENT DATE *</label>
+            <input id="date" name="date" type="date" required required>
+          </div>
+          <div class="field">
+            <label for="event">EVENT TYPE / SERVICE *</label>
+            <select id="event" name="event" required required>
+              <option value="">Select an event</option>
+              <option>Wedding Photography</option>
+              <option>Pre-Wedding Photography</option>
+              <option>Baby Shoot</option>
+              <option>Wedding Films</option>
+              <option>Photography + Films</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="venue">VENUE / CITY *</label>
+            <input id="venue" name="venue" required required placeholder="Venue or city">
+          </div>
+          <div class="field full">
+            <label for="message">EVENT DETAILS *</label>
+            <textarea id="message" name="message" required required placeholder="Tell us about the event — ceremonies, approximate schedule, location details, and anything important you'd like us to know."></textarea>
+          </div>
+        </div>
+        <div class="submit-row">
+          <button class="submit-button" type="submit">SEND MY ENQUIRY <span>↗</span></button>
+          <span class="form-note">We'll prepare your enquiry in WhatsApp so you can send it directly to Vivaha Vibes.</span>
+        </div>
+        <div class="success" id="success"><strong>Your enquiry is ready.</strong>WhatsApp is opening with your details. Tap send to reach Vivaha Vibes.</div>
+      </form>
+    </section>
+  </div>
+</main>
+
+<footer class="vv-footer">
+  <div class="vv-footer-main">
+    <div class="vv-footer-brand">
+      <a href="index.html" class="vv-footer-logo-link" aria-label="Vivaha Vibes home">
+        <img src="assets/vivaha-vibes-logo.png" alt="Vivaha Vibes" class="vv-footer-logo">
+      </a>
+      <p>Wedding photography &amp; cinematic stories, crafted with intention.</p>
+      <a href="booking.html" class="vv-footer-cta">Begin your story <span>↗</span></a>
+    </div>
+
+    <div class="vv-footer-column">
+      <span class="vv-footer-label">EXPLORE</span>
+      <a href="about.html">About Us</a>
+      <a href="services.html">Services</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="stories.html">Stories</a>
+    </div>
+
+    <div class="vv-footer-column">
+      <span class="vv-footer-label">CONNECT</span>
+      <a href="contact.html">Contact</a>
+      <a href="booking.html">Enquire Now</a>
+      <a href="https://www.instagram.com/vivahavibes.in/?hl=en" target="_blank" rel="noopener">Instagram ↗</a>
+      <a href="https://www.youtube.com/@vivahavibes-v3r" target="_blank" rel="noopener">YouTube ↗</a>
+    </div>
+
+    <div class="vv-footer-column vv-footer-contact">
+      <div class="vv-footer-contact-copy">
+        <span class="vv-footer-label">LET'S TALK</span>
+        <a href="mailto:vivahavibes2026@gmail.com">vivahavibes2026@gmail.com</a>
+        <a href="https://wa.me/918317356664" target="_blank" rel="noopener">+91 83173 56664</a>
+        <span>India · Available worldwide</span>
+      </div>
+      <div class="vv-footer-emblem vv-footer-contact-emblem" aria-hidden="true">
+        <img src="assets/vivaha-vibes-story-emblem.png" alt="">
+      </div>
+    </div>
+  </div>
+<div class="vv-footer-bottom">
+<span>© 2026 VIVAHA VIBES</span>
+    <span>THE WEDDING STORYTELLERS</span>
+    <a href="#" class="vv-back-top">Back to top <b>↑</b></a>
+  </div>
+</footer>
+<script src="script.js"></script>
+
+
+<script>
+document.getElementById('bookingForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const form = new FormData(this);
+  const required = ['name','phone','email','date','event','venue','message'];
+
+  for (const field of required) {
+    const value = (form.get(field) || '').toString().trim();
+    if (!value) {
+      const input = document.getElementById(field);
+      if (input) input.focus();
+      return;
+    }
+  }
+
+  const message = `✨ VIVAHA VIBES — NEW ENQUIRY
+
+Name: ${form.get('name')}
+WhatsApp / Phone: ${form.get('phone')}
+Email: ${form.get('email')}
+Event Date: ${form.get('date')}
+Event Type / Service: ${form.get('event')}
+Venue / City: ${form.get('venue')}
+
+Event Details:
+${form.get('message')}`;
+
+  const whatsappUrl = 'https://wa.me/918317357664?text=' + encodeURIComponent(message);
+
+  const success = document.getElementById('success');
+  if (success) {
+    success.style.display = 'block';
+    success.innerHTML = '<strong>Your enquiry is ready.</strong>WhatsApp is opening with all your details pre-filled. Tap <b>Send</b> to send it to Vivaha Vibes.';
+  }
+
+  window.open(whatsappUrl, '_blank', 'noopener');
+});
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const eventField = document.getElementById("event");
+  if (!eventField) return;
+  const params = new URLSearchParams(window.location.search);
+  const service = params.get("service");
+  if (!service) return;
+
+  const options = Array.from(eventField.options);
+  const match = options.find(function (option) {
+    return option.value.toLowerCase() === service.toLowerCase() ||
+           option.textContent.trim().toLowerCase() === service.toLowerCase();
+  });
+  if (match) {
+    eventField.value = match.value;
+    eventField.classList.add("service-preselected");
+  }
+});
+</script>
+
+</body>
+</html>

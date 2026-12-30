@@ -1,0 +1,119 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VIVAHA VIBES — Photography</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="styles.css">  <link rel="icon" href="assets/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="apple-touch-icon" href="assets/favicon.png">
+</head><body>
+<header class="nav"><a href="index.html"><img class="logo" src="assets/vivaha-vibes-logo.png" alt="Vivaha Vibes — The Wedding Storytellers"></a><nav class="links"><a class="active" href="index.html">Home</a><a href="portfolio.html">Portfolio</a><a href="about.html">About</a><a href="services.html">Services</a><a href="stories.html">Stories</a><a href="contact.html">Contact</a></nav><a class="cta" href="booking.html">Book Your Date</a><button class="menu">☰</button></header>
+<section class="hero hero-slideshow" id="homeHero">
+  <div class="hero-slides" aria-label="Vivaha Vibes featured photographs">
+    <div class="hero-slide active">
+      <img src="assets/hero-01.jpg" alt="Vivaha Vibes featured wedding portrait" fetchpriority="high">
+    </div>
+    <div class="hero-slide">
+      <img src="assets/hero-02.jpg" alt="Vivaha Vibes featured wedding story">
+    </div>
+    <div class="hero-slide">
+      <img src="assets/hero-03.jpg" alt="Vivaha Vibes featured wedding portrait">
+    </div>
+  </div>
+  <div class="hero-vignette"></div>
+  <div class="hero-content reveal">
+    <p class="kicker">Vivaha Vibes · The Wedding Storytellers</p>
+    <h1>WE TELL<br><span>STORIES.</span></h1>
+    <a class="btn" href="portfolio.html">Explore Portfolio →</a>
+  </div>
+</section>
+<section class="photo-collections reveal" id="collections">
+  <div class="photo-section-head">
+    <div>
+      <p class="kicker">THE COLLECTIONS</p>
+      <h2>Choose a story.<br><em>We'll capture it.</em></h2>
+    </div>
+    <p>Three ways to tell your story — photographed with a cinematic, honest and timeless approach.</p>
+  </div>
+
+  <div class="collection-cards">
+    <button class="collection-card" data-gallery="weddings" type="button">
+      <div class="collection-image">
+        <img src="assets/wedding-01.jpg" alt="Wedding photography">
+        <span class="collection-index">01</span>
+        <span class="collection-open">VIEW COLLECTION <b>↗</b></span>
+      </div>
+      <div class="collection-card-title"><h3>Weddings</h3><span>View the story</span></div>
+    </button>
+
+    <button class="collection-card" data-gallery="preweddings" type="button">
+      <div class="collection-image">
+        <img src="assets/prewedding-02.jpeg" alt="Pre-wedding collection cover">
+        <span class="collection-index">02</span>
+        <span class="collection-open">VIEW COLLECTION <b>↗</b></span>
+      </div>
+      <div class="collection-card-title"><h3>Pre-Weddings</h3><span>Coming soon</span></div>
+    </button>
+
+    <button class="collection-card" data-gallery="babyshoots" type="button">
+      <div class="collection-image">
+        <img src="https://images.pexels.com/photos/18746670/pexels-photo-18746670.jpeg?auto=compress&cs=tinysrgb&w=1800" alt="Baby girl portrait with soft natural light">
+        <span class="collection-index">03</span>
+        <span class="collection-open">VIEW COLLECTION <b>↗</b></span>
+      </div>
+      <div class="collection-card-title"><h3>Baby Shoots</h3><span>Little moments, beautifully framed</span></div>
+    </button>
+  </div>
+</section>
+
+<div class="gallery-modal" id="galleryModal" aria-hidden="true">
+  <div class="gallery-backdrop" data-close-gallery></div>
+  <div class="gallery-panel" role="dialog" aria-modal="true" aria-labelledby="galleryTitle">
+    <button class="gallery-close" type="button" data-close-gallery aria-label="Close gallery">×</button>
+    <div class="gallery-top">
+      <div><p class="kicker" id="galleryKicker">COLLECTION</p><h2 id="galleryTitle">Weddings</h2></div>
+      <span id="galleryCount"></span>
+    </div>
+    <div class="gallery-grid" id="galleryGrid"></div>
+  </div>
+</div>
+
+<footer class="vv-footer">
+  <div class="vv-footer-main">
+    <div class="vv-footer-brand">
+      <a href="index.html" class="vv-footer-logo-link" aria-label="Vivaha Vibes home">
+        <img src="assets/vivaha-vibes-logo.png" alt="Vivaha Vibes" class="vv-footer-logo">
+      </a>
+      <p>Wedding photography &amp; cinematic stories, crafted with intention.</p>
+      <a href="booking.html" class="vv-footer-cta">Begin your story <span>↗</span></a>
+    </div>
+
+    <div class="vv-footer-column">
+      <span class="vv-footer-label">EXPLORE</span>
+      <a href="about.html">About Us</a>
+      <a href="services.html">Services</a>
+      <a href="portfolio.html">Portfolio</a>
+      <a href="stories.html">Stories</a>
+    </div>
+
+    <div class="vv-footer-column">
+      <span class="vv-footer-label">CONNECT</span>
+      <a href="contact.html">Contact</a>
+      <a href="booking.html">Enquire Now</a>
+      <a href="https://www.instagram.com/vivahavibes.in/?hl=en" target="_blank" rel="noopener">Instagram ↗</a>
+      <a href="https://www.youtube.com/@vivahavibes-v3r" target="_blank" rel="noopener">YouTube ↗</a>
+    </div>
+
+    <div class="vv-footer-column vv-footer-contact">
+      <div class="vv-footer-contact-copy">
+        <span class="vv-footer-label">LET'S TALK</span>
+        <a href="mailto:vivahavibes2026@gmail.com">vivahavibes2026@gmail.com</a>
+        <a href="https://wa.me/918317356664" target="_blank" rel="noopener">+91 83173 56664</a>
+        <span>India · Available worldwide</span>
+      </div>
+      <div class="vv-footer-emblem vv-footer-contact-emblem" aria-hidden="true">
+        <img src="assets/vivaha-vibes-story-emblem.png" alt="">
+      </div>
+    </div>
+  </div>
+<div class="vv-footer-bottom">
+<span>© 2026 VIVAHA VIBES</span>
+    <span>THE WEDDING STORYTELLERS</span>
+    <a href="#" class="vv-back-top">Back to top <b>↑</b></a>
+  </div>
+</footer><script src="script.js"></script></body></html>
